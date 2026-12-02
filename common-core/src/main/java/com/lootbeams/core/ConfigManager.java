@@ -9,6 +9,8 @@ import java.io.FileOutputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -89,5 +91,28 @@ public final class ConfigManager {
 		data.ensureNonNullLists();
 		compiledRules = CompiledRules.compile(data);
 		CONFIG_GENERATION.incrementAndGet();
+	}
+
+	public static String joinList(List<String> list) {
+		if (list == null || list.isEmpty()) return "";
+		StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < list.size(); i++) {
+			if (i > 0) sb.append('\n');
+			sb.append(list.get(i));
+		}
+		return sb.toString();
+	}
+
+	public static List<String> parseList(String raw) {
+		List<String> result = new ArrayList<String>();
+		if (raw == null || raw.trim().isEmpty()) return result;
+		String[] parts = raw.split("[\\r\\n,]+");
+		for (String part : parts) {
+			String trimmed = part.trim();
+			if (!trimmed.isEmpty()) {
+				result.add(trimmed);
+			}
+		}
+		return result;
 	}
 }

@@ -32,6 +32,7 @@ import net.minecraft.item.ItemSword;
 import net.minecraft.item.ItemTool;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.ResourceLocation;
@@ -198,6 +199,19 @@ public class LootBeamRenderer {
 		GlStateManager.popMatrix();
 		GL11.glPopAttrib();
 		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+
+		if (EffectiveConfig.allowParticles(cfg) && lod == AutoLodState.Tier.FULL && item.worldObj != null && item.worldObj.rand.nextInt(14) == 0) {
+			double pr = Math.max(0.001D, ((rgbColor >> 16) & 0xFF) / 255.0D);
+			double pg = ((rgbColor >> 8) & 0xFF) / 255.0D;
+			double pb = (rgbColor & 0xFF) / 255.0D;
+			item.worldObj.spawnParticle(
+					EnumParticleTypes.REDSTONE,
+					item.posX + (item.worldObj.rand.nextDouble() - 0.5D) * 0.3D,
+					item.posY + 0.35D,
+					item.posZ + (item.worldObj.rand.nextDouble() - 0.5D) * 0.3D,
+					pr, pg, pb
+			);
+		}
 
 		if (renderNametag) {
 			renderNameTag(item, x, y, z, cached.displayName, rgbColor, cfg);

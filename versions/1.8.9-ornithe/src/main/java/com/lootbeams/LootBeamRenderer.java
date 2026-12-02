@@ -20,6 +20,7 @@ import net.minecraft.client.render.vertex.Tesselator;
 import net.minecraft.client.sound.instance.SimpleSoundInstance;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
+import net.minecraft.entity.particle.ParticleType;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.item.BowItem;
 import net.minecraft.item.FishingRodItem;
@@ -198,6 +199,19 @@ public class LootBeamRenderer {
 		GlStateManager.popMatrix();
 		GL11.glPopAttrib();
 		GlStateManager.color4f(1.0F, 1.0F, 1.0F, 1.0F);
+
+		if (EffectiveConfig.allowParticles(cfg) && lod == AutoLodState.Tier.FULL && item.world != null && item.world.random.nextInt(14) == 0) {
+			double pr = Math.max(0.001D, ((rgbColor >> 16) & 0xFF) / 255.0D);
+			double pg = ((rgbColor >> 8) & 0xFF) / 255.0D;
+			double pb = (rgbColor & 0xFF) / 255.0D;
+			item.world.addParticle(
+					ParticleType.REDSTONE,
+					item.x + (item.world.random.nextDouble() - 0.5D) * 0.3D,
+					item.y + 0.35D,
+					item.z + (item.world.random.nextDouble() - 0.5D) * 0.3D,
+					pr, pg, pb
+			);
+		}
 
 		if (renderNametag) {
 			renderNameTag(item, x, y, z, cached.displayName, rgbColor, cfg);
