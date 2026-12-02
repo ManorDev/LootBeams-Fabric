@@ -14,6 +14,9 @@
 	"entrypoints": {
 		"client": [
 			"com.lootbeams.LootBeamsClient"
+		],
+		"modmenu": [
+			"com.lootbeams.compat.modmenu.LootBeamsModMenu"
 		]
 	},
 	"mixins": [

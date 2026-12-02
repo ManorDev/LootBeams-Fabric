@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.lootbeams.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.lootbeams.refmap.json",
+  "client": [
+    "RenderEntityItemMixin",
+    "NetHandlerPlayClientMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

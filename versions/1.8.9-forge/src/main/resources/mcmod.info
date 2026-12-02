@@ -1,0 +1,12 @@
+[
+{
+  "modid": "lootbeams",
+  "name": "LootBeams",
+  "description": "Adds customizable glowing beams of light and nametags to dropped items.",
+  "version": "${version}",
+  "mcversion": "1.8.9",
+  "url": "https://github.com/ManorDev/LootBeams-Fabric",
+  "authorList": ["shiroroku", "ManorDev"],
+  "logoFile": "assets/lootbeams/icon.png"
+}
+]

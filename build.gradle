@@ -7,6 +7,9 @@ subprojects {
         google()
         maven { url = "https://repo.polyfrost.org/releases" }
         maven { url = "https://maven.legacyfabric.net/" }
+        maven { url = "https://maven.terraformersmc.com/releases/" }
+        maven { url = "https://maven.ornithemc.net/releases/" }
+        maven { url = "https://maven.wagyourtail.xyz/releases/" }
     }
 }
 

@@ -1,0 +1,8 @@
+{
+  "drop": {
+    "category": "ambient",
+    "sounds": [
+      "minecraft:random/orb"
+    ]
+  }
+}

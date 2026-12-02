@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.lootbeams.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"client": [
+		"ItemEntityRendererMixin",
+		"ClientPlayNetworkHandlerMixin",
+		"MinecraftClientMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

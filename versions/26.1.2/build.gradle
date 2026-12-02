@@ -26,6 +26,11 @@ dependencies {
 	compileOnly("org.polyfrost.oneconfig:config-impl:1.2.7") {
 		transitive = false
 	}
+	clientCompileOnly("com.terraformersmc:modmenu:20.0.4") {
+		transitive = false
+	}
+	implementation project(':common-core')
+	include project(':common-core')
 }
 
 processResources {

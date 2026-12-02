@@ -1,0 +1,88 @@
+plugins {
+    id 'java'
+    id 'xyz.wagyourtail.unimined' version '1.4.1'
+}
+
+base {
+    archivesName = 'lootbeams'
+}
+
+version = '1.0.0+1.8.9-forge'
+group = 'com.lootbeams'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.spongepowered.org/maven/' }
+    maven { url = 'https://repo.polyfrost.org/releases' }
+}
+
+unimined.minecraft {
+    version '1.8.9'
+
+    mappings {
+        searge()
+        mcp('stable', '22-1.8.9')
+    }
+
+    minecraftForge {
+        loader '11.15.1.2318-1.8.9'
+        mixinConfig 'mixins.lootbeams.json'
+    }
+
+    runs {
+        off = true
+    }
+}
+
+configurations {
+    shade
+    implementation.extendsFrom(shade)
+}
+
+configurations.compileClasspath {
+    attributes {
+        attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 21)
+    }
+}
+
+dependencies {
+    shade project(':common-core')
+    implementation('org.spongepowered:mixin:0.7.11-SNAPSHOT') {
+        transitive = false
+    }
+    compileOnly('org.polyfrost.oneconfig:config-impl:1.2.7') {
+        transitive = false
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('mcmod.info') {
+        expand 'version': project.version
+    }
+}
+
+jar {
+    dependsOn ':common-core:jar'
+    from {
+        configurations.shade.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    manifest {
+        attributes(
+            'TweakClass': 'org.spongepowered.asm.launch.MixinTweaker',
+            'MixinConfigs': 'mixins.lootbeams.json',
+            'FMLCorePluginContainsFMLMod': 'true',
+            'ForceLoadAsMod': 'true'
+        )
+    }
+}

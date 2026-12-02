@@ -1,0 +1,51 @@
+plugins {
+	id 'fabric-loom' version '1.17-SNAPSHOT'
+	id 'ploceus' version '1.19.2'
+	id 'maven-publish'
+}
+
+base {
+	archivesName = "lootbeams"
+}
+
+ploceus {
+	setIntermediaryGeneration(2)
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings ploceus.featherMappings("${project.feather_build}")
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	compileOnly "net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7"
+	compileOnly("org.polyfrost.oneconfig:config-impl:1.2.7") {
+		transitive = false
+	}
+	implementation project(':common-core')
+	include project(':common-core')
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 8
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_1_8
+	targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+configurations.compileClasspath {
+	attributes {
+		attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 21)
+	}
+}
