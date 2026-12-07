@@ -128,7 +128,7 @@ public class LootBeamsOneConfig extends Config {
 
 	// ==================== AUDIO & PERFORMANCE ====================
 	@Switch(title = "Play Drop Sound", description = "Play a subtle chime when loot lands (cooldown-throttled)", category = "Performance", subcategory = "Audio")
-	public static boolean playDropSound = true;
+	public static boolean playDropSound = false;
 
 	@Slider(title = "Drop Sound Volume", description = "Volume of the drop chime", category = "Performance", subcategory = "Audio", min = 0.0f, max = 1.0f, step = 0.05f)
 	public static float dropSoundVolume = 0.45f;

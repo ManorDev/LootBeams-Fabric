@@ -26,7 +26,7 @@ public class LootBeamConfigData {
 	public boolean despawn_pulse = true;
 	public boolean shader_friendly_mode = false;
 
-	public boolean play_drop_sound = true;
+	public boolean play_drop_sound = false;
 	public double drop_sound_volume = 0.45D;
 	public double drop_sound_pitch = 1.0D;
 	public long drop_sound_cooldown_ms = 120L;
