@@ -56,6 +56,5 @@ project(':v26_2').projectDir = file('versions/26.2')
 include 'v26_3'
 project(':v26_3').projectDir = file('versions/26.3')
 
-// Ready for future releases:
-// include 'v26_4'
-// project(':v26_4').projectDir = file('versions/26.4')
+include 'v26_4'
+project(':v26_4').projectDir = file('versions/26.4')
